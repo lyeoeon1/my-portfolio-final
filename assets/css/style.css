@@ -1,6 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap");
 
+:root {
+  --primary-color: #4a00e0;
+  --secondary-color: #8e2de2;
+  --bg-color: #f8fafc;
+  --text-color: #1e293b;
+  --light-text: #ffffff;
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -17,7 +26,8 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  background: #f7f7f7;
+  background: var(--bg-color);
+  color: var(--text-color);
   font-family: "Poppins", sans-serif;
 }
 
@@ -70,7 +80,8 @@ header {
   justify-content: space-between;
   padding: 1.7rem 10%;
   height: 6.5rem;
-  background-color: #fff;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
   box-shadow: 0 1px 4px rgba(146, 161, 176, 0.3);
 }
 section {
@@ -229,7 +240,7 @@ header .navbar ul li a:hover {
 .home .content h2 span {
   font-size: 5rem;
   font-weight: 800;
-  color: #ff7b00;
+  color: var(--primary-color);
 }
 .home .content p {
   font-size: 2.5rem;
@@ -249,9 +260,10 @@ header .navbar ul li a:hover {
   line-height: 0;
   padding: 1.6rem 3rem;
   border-radius: 4em;
-  transition: 0.5s;
-  color: #fff;
-  background: #2506ad;
+  transition: transform 0.3s, background-position 0.5s;
+  color: var(--light-text);
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+  background-size: 200% auto;
   box-shadow: 0px 5px 18px rgba(48, 68, 247, 0.6);
   font-family: "Nunito", sans-serif;
 }
@@ -266,7 +278,8 @@ header .navbar ul li a:hover {
   transition: 0.3s;
 }
 .home .btn:hover {
-  background: #1a047e;
+  transform: scale(1.05);
+  background-position: right center;
 }
 .home .btn:hover i {
   transform: translateX(5px);
@@ -363,8 +376,8 @@ header .navbar ul li a:hover {
   margin: 4rem;
   width: 30rem;
   height: auto;
-  border-radius: 5%;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
   mix-blend-mode: luminosity;
   transition: 0.3s;
   cursor: pointer;
@@ -470,8 +483,8 @@ header .navbar ul li a:hover {
   color: rgb(255, 230, 0);
 }
 .skills .container {
-  background: rgba(0, 0, 22, 0.4);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--light-text);
   border-radius: 1rem;
   padding: 2rem;
   width: 90%;
@@ -555,8 +568,8 @@ header .navbar ul li a:hover {
   display: flex;
   flex-direction: row;
   width: 80%;
-  border-radius: 0.5rem;
-  box-shadow: 0.2rem 0.5rem 1rem rgba(0, 0, 0, 0.2);
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow);
   text-align: center;
   position: relative;
   margin-top: 2rem;
@@ -565,8 +578,8 @@ header .navbar ul li a:hover {
   background: rgb(252, 252, 252);
 }
 .education .box-container .box:hover {
-  transform: scale(1.03);
-  box-shadow: 1rem 0.5rem 1.2rem rgba(0, 0, 0, 0.3);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 .education .box-container .box .image {
   flex: 1 1 20rem;
@@ -836,9 +849,11 @@ header .navbar ul li a:hover {
   left: -16px;
 }
 .experience .content {
-  background-color: #f68c09;
+  background-color: #fff;
   position: relative;
   border-radius: 6px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--primary-color);
 }
 .experience .content .tag {
   font-size: 1.3rem;
@@ -938,10 +953,10 @@ header .navbar ul li a:hover {
 .contact .container {
   max-width: 1050px;
   width: 100%;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
   border-radius: 1.5rem;
   margin: 2rem 5rem;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow);
 }
 .contact .container .content {
   display: flex;
@@ -1034,20 +1049,22 @@ form .button-area {
   flex-direction: row-reverse;
 }
 .button-area button {
-  color: #fff;
+  color: var(--light-text);
   border: none;
   outline: none;
   font-size: 1.8rem;
   cursor: pointer;
   border-radius: 5px;
   padding: 13px 25px;
-  background: #2506ad;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+  background-size: 200% auto;
   box-shadow: 0px 5px 10px rgba(48, 68, 247, 0.6);
-  transition: 0.3s ease;
+  transition: transform 0.3s, background-position 0.5s;
   font-family: "Nunito", sans-serif;
 }
 .button-area button:hover {
-  background: #421cecf5;
+  transform: scale(1.05);
+  background-position: right center;
 }
 .button-area span {
   font-size: 17px;
